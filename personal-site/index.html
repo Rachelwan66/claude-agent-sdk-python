@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【你的名字】的小日記本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf6ec;
+    --paper-2:#f4ecdc;
+    --ink:#3b3127;
+    --ink-soft:#7a6a58;
+    --line:#e3d6bf;
+    --accent:#d9805f;      /* 赤陶橘 */
+    --accent-2:#7fa38a;    /* 鼠尾草綠 */
+    --tape:rgba(240,214,150,.75);
+    --hand:"LXGW WenKai TC","Caveat",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--hand);
+    color:var(--ink);
+    background:var(--paper);
+    /* 橫線筆記紙 + 一點紙張雜訊 */
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0 35px, var(--line) 35px 36px),
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,.6), transparent 40%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.3  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    line-height:1.9;
+    font-size:18px;
+    overflow-x:hidden;
+  }
+  /* 左邊紅色邊線，像筆記本 */
+  body::before{
+    content:"";position:fixed;top:0;bottom:0;left:56px;width:2px;
+    background:rgba(217,128,95,.35);z-index:0;pointer-events:none;
+  }
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px 0 84px;position:relative;z-index:1}
+
+  /* ---------- 導覽 ---------- */
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(251,246,236,.88);backdrop-filter:blur(6px);
+    border-bottom:1.5px dashed var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-family:"Caveat",var(--hand);font-size:30px;font-weight:700;text-decoration:none}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{text-decoration:none;position:relative;padding:2px 0}
+  nav ul a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:8px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M1 5 Q 25 1 50 5 T 99 4' stroke='%23d9805f' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>") no-repeat center/100% 100%;
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+  }
+  nav ul a:hover::after{transform:scaleX(1)}
+
+  /* ---------- 首頁 ---------- */
+  .hero{padding:90px 0 70px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+  .date-stamp{
+    display:inline-block;font-size:15px;color:var(--ink-soft);
+    border:1.5px solid var(--ink-soft);border-radius:4px;padding:0 10px;
+    transform:rotate(-3deg);margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.35;font-weight:700}
+  .scribble{position:relative;white-space:nowrap}
+  .scribble svg{position:absolute;left:-6%;bottom:-10px;width:112%;height:24px;overflow:visible}
+  .scribble path{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round;
+    stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.4s .6s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .hero p.lead{margin-top:22px;font-size:20px;color:var(--ink-soft);max-width:30em}
+  .btns{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-size:18px;padding:8px 22px;
+    border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px; /* 手繪不規則圓角 */
+    background:var(--paper);transition:transform .2s, box-shadow .2s;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .btn:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
+  .btn.fill{background:var(--accent);color:#fff;border-color:var(--ink)}
+
+  /* 拍立得大頭照 */
+  .polaroid{
+    background:#fff;padding:14px 14px 54px;box-shadow:0 8px 24px rgba(60,40,20,.15);
+    transform:rotate(3deg);position:relative;max-width:320px;justify-self:center;
+    transition:transform .4s ease;
+  }
+  .polaroid:hover{transform:rotate(0deg) scale(1.02)}
+  .polaroid .photo{
+    aspect-ratio:1/1;background:
+      linear-gradient(135deg,#f3d9c4,#e8c7a9 40%,#cfdccd);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-soft);font-size:16px;text-align:center;
+  }
+  .polaroid .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:"Caveat",var(--hand);font-size:24px}
+  .tape{
+    position:absolute;width:110px;height:30px;background:var(--tape);
+    top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);
+    box-shadow:0 1px 2px rgba(0,0,0,.06);
+    clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%);
+  }
+  .doodle-heart{position:absolute;right:-26px;top:30px;width:46px;animation:bob 3.5s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+
+  /* ---------- 區塊標題 ---------- */
+  section{padding:70px 0}
+  .sec-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:34px}
+  .sec-title .no{font-family:"Caveat",var(--hand);font-size:44px;color:var(--accent);line-height:1}
+  .sec-title h2{font-size:32px;font-weight:700}
+  .sec-title small{color:var(--ink-soft);font-size:16px}
+
+  /* ---------- 關於我：日記頁 ---------- */
+  .diary{
+    background:var(--paper-2);border-radius:6px;padding:36px 40px;position:relative;
+    box-shadow:inset 0 0 0 1px var(--line), 0 6px 18px rgba(60,40,20,.06);
+    transform:rotate(-.6deg);
+  }
+  .diary .tape{left:40px;transform:rotate(-8deg)}
+  .diary p+p{margin-top:14px}
+  .diary .sign{text-align:right;margin-top:20px;font-family:"Caveat",var(--hand);font-size:28px}
+  mark{background:linear-gradient(transparent 55%, rgba(127,163,138,.4) 55%);color:inherit;padding:0 2px}
+
+  /* ---------- 我在做的事：便利貼 ---------- */
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px}
+  .sticky{
+    padding:26px 24px 30px;min-height:210px;position:relative;
+    box-shadow:0 10px 18px -8px rgba(60,40,20,.25);
+    transition:transform .3s ease;
+  }
+  .sticky:nth-child(1){background:#fdeaa7;transform:rotate(-2deg)}
+  .sticky:nth-child(2){background:#f8d3c2;transform:rotate(1.5deg)}
+  .sticky:nth-child(3){background:#d5e6d2;transform:rotate(-1deg)}
+  .sticky:hover{transform:rotate(0) translateY(-6px)}
+  .sticky .icon{font-size:30px}
+  .sticky h3{font-size:22px;margin:6px 0 8px}
+  .sticky p{font-size:16px;color:#5a4c3e}
+
+  /* ---------- 作品：拍立得牆 ---------- */
+  .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px 28px}
+  .work{background:#fff;padding:12px 12px 16px;box-shadow:0 6px 18px rgba(60,40,20,.12);text-decoration:none;transition:transform .3s}
+  .work:nth-child(odd){transform:rotate(-1.5deg)}
+  .work:nth-child(even){transform:rotate(1.5deg)}
+  .work:hover{transform:rotate(0) scale(1.03)}
+  .work .thumb{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:15px}
+  .work:nth-child(1) .thumb{background:linear-gradient(160deg,#f5dccb,#e9b99c)}
+  .work:nth-child(2) .thumb{background:linear-gradient(160deg,#e3ecdf,#b8d0bd)}
+  .work:nth-child(3) .thumb{background:linear-gradient(160deg,#f7ecc8,#e8d38f)}
+  .work h3{font-size:19px;margin-top:10px}
+  .work .tag{font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- 小日記 ---------- */
+  .entries{list-style:none;border-left:2px dashed var(--accent-2);padding-left:28px}
+  .entries li{position:relative;padding-bottom:28px}
+  .entries li::before{
+    content:"";position:absolute;left:-36px;top:10px;width:14px;height:14px;border-radius:50%;
+    background:var(--paper);border:2.5px solid var(--accent-2);
+  }
+  .entries time{font-size:15px;color:var(--ink-soft)}
+  .entries h3{font-size:21px}
+  .entries p{font-size:16px;color:#5a4c3e}
+
+  /* ---------- 聯絡：信封 ---------- */
+  .letter{
+    text-align:center;background:#fff;padding:48px 30px;border-radius:4px;position:relative;
+    box-shadow:0 8px 24px rgba(60,40,20,.1);
+    background-image:repeating-linear-gradient(135deg,var(--accent) 0 14px,#fff 14px 28px,var(--accent-2) 28px 42px,#fff 42px 56px);
+    background-size:100% 10px;background-repeat:no-repeat;background-position:top;
+  }
+  .letter h2{font-size:30px}
+  .letter p{color:var(--ink-soft);margin:10px 0 26px}
+  .socials{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+  footer{text-align:center;padding:40px 0 60px;color:var(--ink-soft);font-size:15px}
+
+  /* ---------- 慢慢浮現 ---------- */
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
+  .js .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .js .reveal{opacity:1;transform:none}
+    .scribble path{stroke-dashoffset:0}
+  }
+  @media (max-width:760px){
+    body::before{left:22px}
+    .wrap{padding:0 20px 0 40px}
+    nav ul{gap:10px;font-size:14px}
+    .logo{font-size:24px}
+    .sec-title h2{font-size:26px}
+    .sec-title small{width:100%}
+    .hero{grid-template-columns:1fr;padding-top:50px}
+    .polaroid{max-width:240px}
+    .diary{padding:28px 22px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">【名字】<span>.</span></a>
+    <ul>
+      <li><a href="#about">關於我</a></li>
+      <li><a href="#doing">在做的事</a></li>
+      <li><a href="#works">作品</a></li>
+      <li><a href="#contact">找我</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- 首頁 -->
+  <header class="hero">
+    <div>
+      <span class="date-stamp">今天也在慢慢做事 ✎</span>
+      <h1>嗨，我是【名字】<br>把生活拍成<span class="scribble">小故事
+        <svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 12 C 40 4, 80 18, 120 9 S 180 6, 197 11"/></svg></span>的人</h1>
+      <p class="lead">【一句話介紹自己：例如「白天在門市幫客人解決大小事，晚上把遇到的故事剪成短影音」】</p>
+      <div class="btns">
+        <a class="btn fill" href="#works">看看我的作品</a>
+        <a class="btn" href="#contact">跟我聊聊</a>
+      </div>
+    </div>
+    <div class="polaroid">
+      <div class="tape"></div>
+      <div class="photo">【放一張你的生活照】</div>
+      <div class="cap">hello there!</div>
+      <svg class="doodle-heart" viewBox="0 0 50 46" fill="none" stroke="#d9805f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 42 C 8 30, 2 20, 6 11 C 10 3, 21 3, 25 12 C 29 3, 41 3, 44 11 C 48 20, 42 30, 25 42 Z"/></svg>
+    </div>
+  </header>
+
+  <!-- 關於我 -->
+  <section id="about" class="reveal">
+    <div class="sec-title"><span class="no">01</span><h2>關於我</h2><small>寫給第一次見面的你</small></div>
+    <div class="diary">
+      <div class="tape"></div>
+      <p>【這段用「寫信給朋友」的口吻寫，不要像履歷。】</p>
+      <p>我每天都會遇到很多人、很多小事。有的讓人哭笑不得，有的讓人<mark>暖到想記下來</mark>。後來我就開始拍、開始寫，慢慢變成現在這個樣子。</p>
+      <p>這裡放的，是我做過的東西、正在學的事，還有一些想跟你分享的日常。</p>
+      <p class="sign">— 【名字】</p>
+    </div>
+  </section>
+
+  <!-- 在做的事 -->
+  <section id="doing" class="reveal">
+    <div class="sec-title"><span class="no">02</span><h2>我在做的事</h2><small>貼在冰箱上的那種</small></div>
+    <div class="notes">
+      <div class="sticky">
+        <div class="icon">🎬</div>
+        <h3>短影音</h3>
+        <p>把門市裡、生活裡的真實故事剪成一分鐘的影片。【補一句你的影片主題】</p>
+      </div>
+      <div class="sticky">
+        <div class="icon">📮</div>
+        <h3>IG 圖文</h3>
+        <p>把容易搞混的知識做成好懂的輪播圖。【補一句你的圖文主題】</p>
+      </div>
+      <div class="sticky">
+        <div class="icon">🪄</div>
+        <h3>AI 小工具</h3>
+        <p>用 AI 幫自己省時間，也把方法整理出來分享。【補一句你做過的工具】</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品 -->
+  <section id="works" class="reveal">
+    <div class="sec-title"><span class="no">03</span><h2>作品</h2><small>挑幾個我很喜歡的</small></div>
+    <div class="works">
+      <a class="work" href="#">
+        <div class="thumb">【作品封面】</div>
+        <h3>【作品名稱 1】</h3>
+        <div class="tag">#短影音 #真實故事</div>
+      </a>
+      <a class="work" href="#">
+        <div class="thumb">【作品封面】</div>
+        <h3>【作品名稱 2】</h3>
+        <div class="tag">#IG輪播 #冷知識</div>
+      </a>
+      <a class="work" href="#">
+        <div class="thumb">【作品封面】</div>
+        <h3>【作品名稱 3】</h3>
+        <div class="tag">#AI #小工具</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 小日記 -->
+  <section id="diary" class="reveal">
+    <div class="sec-title"><span class="no">04</span><h2>最近的小日記</h2><small>想到就寫</small></div>
+    <ul class="entries">
+      <li>
+        <time>2026.12.04</time>
+        <h3>【標題：例如「今天學會一件事」】</h3>
+        <p>【兩三句話就好，像在跟朋友說今天發生什麼】</p>
+      </li>
+      <li>
+        <time>2026.11.20</time>
+        <h3>【標題】</h3>
+        <p>【內容】</p>
+      </li>
+      <li>
+        <time>2026.11.02</time>
+        <h3>【標題】</h3>
+        <p>【內容】</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 聯絡 -->
+  <section id="contact" class="reveal">
+    <div class="letter">
+      <h2>想跟我說說話嗎？</h2>
+      <p>合作、提問，或只是想打聲招呼，都很歡迎 ✉</p>
+      <div class="socials">
+        <a class="btn" href="#">Instagram</a>
+        <a class="btn" href="#">Threads</a>
+        <a class="btn" href="#">YouTube</a>
+        <a class="btn fill" href="#">寫信給我</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>用心手寫的小網站 · © 2026 【名字】</footer>
+
+<script>
+  // 捲到才慢慢浮現（沒有 JS 時內容照樣顯示）
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
