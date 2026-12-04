@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mybb.ai｜IG 新風格提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf6ec; --paper-2:#f4ecdc; --ink:#3b3127; --soft:#7a6a58; --line:#e3d6bf;
+    --peach:#d9805f; --sage:#7fa38a; --butter:#f2d98b; --blush:#f3cdbd; --mint:#d5e6d2;
+    --tape:rgba(240,214,150,.8);
+    --hand:"LXGW WenKai TC","Caveat",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--hand);color:var(--ink);background:#efe7d8;line-height:1.7}
+  .page{max-width:1100px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:40px}
+  h1 small{display:block;font-size:17px;color:var(--soft);font-weight:400}
+  h2{font-size:26px;margin:56px 0 18px;display:flex;gap:10px;align-items:baseline}
+  h2 .no{font-family:"Caveat";color:var(--peach);font-size:36px}
+  .note{background:var(--paper);border-left:4px solid var(--peach);padding:12px 18px;margin-top:16px;font-size:16px;color:var(--soft)}
+
+  /* ---------- 色票 ---------- */
+  .swatches{display:flex;flex-wrap:wrap;gap:16px}
+  .sw{width:120px;background:#fff;padding:8px 8px 10px;box-shadow:0 4px 10px rgba(60,40,20,.1);font-size:14px}
+  .sw i{display:block;height:70px;margin-bottom:6px}
+  .sw b{display:block}
+
+  /* ---------- 主頁模擬 ---------- */
+  .phone{width:390px;max-width:100%;background:#fff;border-radius:28px;padding:22px 0 0;box-shadow:0 16px 40px rgba(60,40,20,.18);margin:0 auto;overflow:hidden;font-family:-apple-system,"PingFang TC",sans-serif}
+  .prof{display:flex;gap:18px;align-items:center;padding:0 18px}
+  .avatar{width:84px;height:84px;border-radius:50%;flex:none;background:var(--paper);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Caveat";font-size:26px;font-weight:700;position:relative}
+  .avatar::after{content:"";position:absolute;right:6px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--peach)}
+  .stats{display:flex;gap:18px;font-size:13px;text-align:center}
+  .stats b{display:block;font-size:16px}
+  .bio{padding:12px 18px;font-size:13.5px;line-height:1.55}
+  .bio .nm{font-weight:700}
+  .bio a{color:#00376b;text-decoration:none}
+  .hl{display:flex;gap:14px;padding:6px 18px 14px;overflow:hidden}
+  .hl div{text-align:center;font-size:11px}
+  .hl span{display:flex;width:60px;height:60px;border-radius:50%;border:1.5px solid #ddd;align-items:center;justify-content:center;font-size:24px;margin-bottom:4px}
+  .hl div:nth-child(1) span{background:var(--butter)} .hl div:nth-child(2) span{background:var(--blush)}
+  .hl div:nth-child(3) span{background:var(--mint)} .hl div:nth-child(4) span{background:var(--paper-2)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .grid .cell{aspect-ratio:4/5;overflow:hidden;position:relative}
+  .grid .cell .post{transform:scale(.1204);transform-origin:top left;position:absolute;top:0;left:0}
+
+  /* ---------- 貼文模板（1080x1350 原尺寸）---------- */
+  .templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+  .tpl figcaption{font-size:17px;margin-top:8px}
+  .tpl figcaption small{display:block;color:var(--soft);font-size:14px}
+  .frame{width:100%;aspect-ratio:4/5;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(60,40,20,.15)}
+  .frame .post{transform-origin:top left;position:absolute;top:0;left:0}
+
+  .post{width:1080px;height:1350px;position:relative;font-family:var(--hand);color:var(--ink);overflow:hidden;
+    background:var(--paper);
+    background-image:repeating-linear-gradient(to bottom,transparent 0 77px,var(--line) 77px 79px);}
+  .post::before{content:"";position:absolute;top:0;bottom:0;left:110px;width:4px;background:rgba(217,128,95,.35)}
+  .post .brand{position:absolute;right:70px;bottom:56px;font-family:"Caveat";font-size:46px;font-weight:700}
+  .post .brand i{color:var(--peach);font-style:normal}
+  .post .tape{position:absolute;width:260px;height:70px;background:var(--tape);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+  .post .pg{position:absolute;left:150px;bottom:62px;font-size:36px;color:var(--soft)}
+
+  /* A. 教學輪播封面 */
+  .pA .kicker{position:absolute;left:150px;top:150px;font-size:44px;border:4px solid var(--ink);border-radius:10px;padding:0 24px;transform:rotate(-3deg)}
+  .pA h3{position:absolute;left:150px;right:80px;top:290px;font-size:112px;line-height:1.3}
+  .pA .hlt{background:linear-gradient(transparent 58%,rgba(242,217,139,.95) 58%)}
+  .pA .sub{position:absolute;left:150px;top:820px;font-size:46px;color:var(--soft)}
+  .pA .arrow{position:absolute;right:120px;top:930px;width:240px}
+  .pA .swipe{position:absolute;right:110px;top:1110px;font-size:44px;transform:rotate(-4deg)}
+
+  /* B. 一句話金句／心得 */
+  .pB{background-color:var(--blush)}
+  .pB .card{position:absolute;left:150px;right:110px;top:260px;bottom:260px;background:#fff;padding:90px 80px;box-shadow:0 18px 40px rgba(60,40,20,.15);transform:rotate(-1.5deg)}
+  .pB .card .tape{top:-34px;left:50%;transform:translateX(-50%) rotate(3deg)}
+  .pB .q{font-family:"Caveat";font-size:180px;color:var(--peach);line-height:.6}
+  .pB p{font-size:72px;line-height:1.45;margin-top:30px}
+  .pB .who{position:absolute;right:80px;bottom:70px;font-size:40px;color:var(--soft)}
+
+  /* C. 工具推薦便利貼 */
+  .pC h3{position:absolute;left:150px;top:110px;font-size:84px;line-height:1.35}
+  .pC h3 small{display:block;font-size:42px;color:var(--peach);margin-top:6px}
+  .pC .st{position:absolute;width:390px;height:390px;padding:44px 40px;box-shadow:0 20px 30px -14px rgba(60,40,20,.35)}
+  .pC .st b{display:block;font-size:56px;margin-bottom:10px}
+  .pC .st span{font-size:38px;line-height:1.4;color:#5a4c3e}
+  .pC .s1{left:160px;top:500px;background:var(--butter);transform:rotate(-4deg)}
+  .pC .s2{left:600px;top:530px;background:var(--mint);transform:rotate(3deg)}
+  .pC .s3{left:330px;top:900px;background:var(--blush);transform:rotate(-1deg)}
+
+  /* D. Reels 封面 */
+  .pD{background-color:var(--mint)}
+  .pD .pol{position:absolute;left:170px;top:170px;width:740px;background:#fff;padding:36px 36px 150px;transform:rotate(2.5deg);box-shadow:0 20px 40px rgba(60,40,20,.2)}
+  .pD .pol .ph{height:600px;background:linear-gradient(140deg,#f3d9c4,#e8c7a9 45%,#cfdccd);display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--soft)}
+  .pD .pol .tape{top:-36px;left:240px;transform:rotate(-5deg)}
+  .pD .pol .cap{position:absolute;left:0;right:0;bottom:36px;text-align:center;font-size:66px;font-weight:700}
+  .pD .play{position:absolute;left:150px;top:1080px;font-size:46px;background:var(--ink);color:var(--paper);padding:6px 28px;border-radius:40px}
+
+  /* E. 日常小日記 */
+  .pE .date{position:absolute;left:150px;top:130px;font-size:44px;color:var(--soft)}
+  .pE h3{position:absolute;left:150px;top:200px;font-size:92px}
+  .pE ul{position:absolute;left:150px;right:100px;top:400px;list-style:none;font-size:52px;line-height:79px}
+  .pE li{padding-left:70px;position:relative;margin-bottom:79px}
+  .pE li::before{content:"";position:absolute;left:0;top:16px;width:42px;height:42px;border:4px solid var(--ink);border-radius:8px}
+  .pE li.done::after{content:"✓";position:absolute;left:4px;top:-18px;font-size:72px;color:var(--peach);font-family:"Caveat"}
+  .pE .doodle{position:absolute;right:80px;top:70px;width:130px}
+  .pE .ps{position:absolute;left:150px;right:100px;top:1030px;background:var(--butter);padding:30px 44px;font-size:46px;line-height:1.5;transform:rotate(-1.5deg);box-shadow:0 14px 24px -12px rgba(60,40,20,.3)}
+
+  /* F. 問答互動 */
+  .pF{background-color:var(--butter)}
+  .pF .bub{position:absolute;background:#fff;border:4px solid var(--ink);border-radius:60px;padding:40px 60px;font-size:60px;box-shadow:8px 8px 0 var(--ink)}
+  .pF .b1{left:150px;top:220px;right:200px}
+  .pF .b2{left:300px;top:620px;right:110px;background:var(--paper)}
+  .pF .lbl{font-family:"Caveat";font-size:60px;color:var(--peach);display:block;line-height:1}
+
+  /* ---------- 文字區 ---------- */
+  .copy{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .copy .box{background:var(--paper);padding:20px 24px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line)}
+  .copy h3{font-size:20px;margin-bottom:6px}
+  .copy pre{font-family:-apple-system,"PingFang TC",sans-serif;white-space:pre-wrap;font-size:15px;line-height:1.7}
+  .rules li{margin:6px 0 6px 22px}
+  @media(max-width:760px){.copy{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>mybb.ai｜IG 新風格提案<small>手寫筆記風 × AI 小日記：把 AI 講得像朋友在分享，而不是工程師在上課</small></h1>
+  <div class="note">先假設帳號主題是「AI 怎麼用在工作與生活」。等看到你現在的主頁和貼文，再調整色票比例、版型和文案語氣。</div>
+
+  <h2><span class="no">01</span>風格關鍵字</h2>
+  <ul class="rules">
+    <li><b>像筆記本</b>：橫線紙、紙膠帶、手寫字、隨手畫的箭頭和圈圈</li>
+    <li><b>暖，不冷</b>：不用科技藍、霓虹紫、機器人圖，改用奶油色和赤陶橘</li>
+    <li><b>有個人在說話</b>：標題用口語，「我」的視角，留一點小吐槽</li>
+    <li><b>好認</b>：每篇右下角都有 <b>mybb<span style="color:var(--peach)">.</span>ai</b> 手寫簽名，滑到就知道是你</li>
+  </ul>
+
+  <h2><span class="no">02</span>色票</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#fbf6ec;border:1px solid #e3d6bf"></i><b>筆記紙</b>#FBF6EC 底色</div>
+    <div class="sw"><i style="background:#3b3127"></i><b>墨水</b>#3B3127 文字</div>
+    <div class="sw"><i style="background:#d9805f"></i><b>赤陶橘</b>#D9805F 重點</div>
+    <div class="sw"><i style="background:#f2d98b"></i><b>奶油黃</b>#F2D98B 螢光筆</div>
+    <div class="sw"><i style="background:#f3cdbd"></i><b>蜜桃粉</b>#F3CDBD 心得</div>
+    <div class="sw"><i style="background:#d5e6d2"></i><b>薄荷綠</b>#D5E6D2 Reels</div>
+  </div>
+  <div class="note">字體：標題和內文用「霞鶩文楷 TC」（免費、有手寫感），英文和簽名用「Caveat」。Canva 也找得到類似字體。</div>
+
+  <h2><span class="no">03</span>換風格後的主頁長這樣</h2>
+  <div class="phone">
+    <div class="prof">
+      <div class="avatar">bb</div>
+      <div class="stats"><div><b>—</b>貼文</div><div><b>—</b>粉絲</div><div><b>—</b>追蹤中</div></div>
+    </div>
+    <div class="bio">
+      <div class="nm">AI 小日記｜把 AI 變成你的小幫手</div>
+      ✎ 每週分享 AI 真的有用的用法<br>
+      ☕ 不寫程式也看得懂，跟著做就會<br>
+      📮 留言「工具」拿我在用的清單<br>
+      <a href="#">🔗 【你的連結】</a>
+    </div>
+    <div class="hl">
+      <div><span>✎</span>新手先看</div>
+      <div><span>🧰</span>工具箱</div>
+      <div><span>🎬</span>實測</div>
+      <div><span>💬</span>問答</div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <h2><span class="no">04</span>六種貼文模板</h2>
+  <div class="templates">
+    <figure class="tpl"><div class="frame"><div class="post pA" id="tA">
+      <div class="kicker">AI 小教學 #01</div>
+      <h3>不會寫提示詞？<br>先學會<span class="hlt">這 3 句</span></h3>
+      <div class="sub">光說「幫我做好看一點」，AI 也很為難</div>
+      <svg class="arrow" viewBox="0 0 240 120" fill="none" stroke="#3b3127" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 C 70 110, 150 110, 220 60"/><path d="M190 50 L 222 58 L 206 88"/></svg>
+      <div class="swipe">往右滑 →</div>
+      <div class="brand">mybb<i>.</i>ai</div>
+    </div></div><figcaption>A. 教學輪播封面<small>標題用問句，螢光筆標出重點數字</small></figcaption></figure>
+
+    <figure class="tpl"><div class="frame"><div class="post pB">
+      <div class="card"><div class="tape"></div>
+        <div class="q">“</div>
+        <p>AI 不會取代你，<br>但會用 AI 的你，<br>會多出很多下班時間。</p>
+        <div class="who">— 今天的小心得</div>
+      </div>
+      <div class="brand">mybb<i>.</i>ai</div>
+    </div></div><figcaption>B. 一句話心得<small>好存、好分享，穿插在教學文之間</small></figcaption></figure>
+
+    <figure class="tpl"><div class="frame"><div class="post pC">
+      <h3>我每天都在用的<br>AI 工具<small>沒有業配，真心推</small></h3>
+      <div class="st s1"><b>01 Claude</b><span>寫文案、整理想法，像有個會聊天的助理</span></div>
+      <div class="st s2"><b>02 Canva</b><span>套模板做圖，五分鐘搞定一篇</span></div>
+      <div class="st s3"><b>03 CapCut</b><span>自動上字幕，剪短影音省一半時間</span></div>
+      <div class="brand">mybb<i>.</i>ai</div>
+    </div></div><figcaption>C. 工具推薦便利貼<small>一張便利貼一個工具，最多三張</small></figcaption></figure>
+
+    <figure class="tpl"><div class="frame"><div class="post pD">
+      <div class="pol"><div class="tape"></div><div class="ph">【影片截圖】</div><div class="cap">讓 AI 幫我排一週行程</div></div>
+      <div class="play">▶ 實測影片</div>
+      <div class="brand">mybb<i>.</i>ai</div>
+    </div></div><figcaption>D. Reels 封面<small>拍立得框住畫面，九宮格裡也整齊</small></figcaption></figure>
+
+    <figure class="tpl"><div class="frame"><div class="post pE">
+      <div class="date">2026.12.04</div>
+      <h3>今天讓 AI 幫我做了</h3>
+      <svg class="doodle" viewBox="0 0 120 120" fill="none" stroke="#d9805f" stroke-width="5" stroke-linecap="round"><circle cx="60" cy="60" r="22"/><path d="M60 14v14M60 92v14M14 60h14M92 60h14M28 28l10 10M82 82l10 10M28 92l10-10M82 38l10-10"/></svg>
+      <ul>
+        <li class="done">回完 20 則客人訊息</li>
+        <li class="done">寫好明天的貼文草稿</li>
+        <li class="done">把會議錄音整理成重點</li>
+        <li>整理這個月的帳（明天再說）</li>
+      </ul>
+      <div class="ps">P.S. 省下來的時間，拿去喝了一杯咖啡 ☕</div>
+      <div class="brand">mybb<i>.</i>ai</div>
+    </div></div><figcaption>E. 日常小日記<small>待辦清單打勾，最有「人」的感覺</small></figcaption></figure>
+
+    <figure class="tpl"><div class="frame"><div class="post pF">
+      <div class="bub b1"><span class="lbl">Q.</span>AI 寫的文案，客人看得出來嗎？</div>
+      <div class="bub b2"><span class="lbl">A.</span>看得出來的，通常是你沒改。加一句自己的經驗，就不像 AI 了。</div>
+      <div class="pg">留言問我，下週回答 ✎</div>
+      <div class="brand">mybb<i>.</i>ai</div>
+    </div></div><figcaption>F. 問答互動<small>用留言的問題做內容，帶動互動</small></figcaption></figure>
+  </div>
+
+  <h2><span class="no">05</span>九宮格怎麼排</h2>
+  <ul class="rules">
+    <li>三種底色輪流：<b>筆記紙 → 色塊（粉／綠／黃）→ 筆記紙</b>，九宮格就不會一整片同色</li>
+    <li>建議節奏：教學 A ×2、工具 C、Reels D ×2、心得 B、日記 E、問答 F，大約一週半輪一次</li>
+    <li>每篇都放右下角簽名，位置固定</li>
+  </ul>
+
+  <h2><span class="no">06</span>可以直接用的文字</h2>
+  <div class="copy">
+    <div class="box"><h3>名稱欄（會被搜尋到）</h3><pre>AI 小日記｜把 AI 變成你的小幫手</pre></div>
+    <div class="box"><h3>自介</h3><pre>✎ 每週分享 AI 真的有用的用法
+☕ 不寫程式也看得懂，跟著做就會
+📮 留言「工具」拿我在用的清單
+🔗 【你的連結】</pre></div>
+    <div class="box"><h3>精選動態</h3><pre>新手先看 ｜ 工具箱 ｜ 實測 ｜ 問答</pre></div>
+    <div class="box"><h3>文案語氣</h3><pre>✗ 「5 個提升生產力的 AI 工具」
+✓ 「我每天都在用的 AI 工具（沒有業配）」</pre></div>
+  </div>
+</div>
+
+<script>
+  // 縮放模板到外框大小
+  function fit(){
+    document.querySelectorAll('.frame').forEach(f=>{
+      const p=f.querySelector('.post'); p.style.transform=`scale(${f.clientWidth/1080})`;
+    });
+  }
+  // 用同一套模板拼出九宮格預覽
+  const order=['pA','pD','pB','pC','pE','pD','pF','pA','pB'];
+  const grid=document.getElementById('grid');
+  order.forEach(c=>{
+    const src=document.querySelector('.templates .post.'+c);
+    const cell=document.createElement('div'); cell.className='cell';
+    const clone=src.cloneNode(true); clone.removeAttribute('id'); clone.style.transform='';
+    cell.appendChild(clone); grid.appendChild(cell);
+  });
+  function fitGrid(){
+    document.querySelectorAll('.grid .cell').forEach(c=>{
+      c.querySelector('.post').style.transform=`scale(${c.clientWidth/1080})`;
+    });
+  }
+  addEventListener('resize',()=>{fit();fitGrid()});
+  fit(); fitGrid();
+</script>
+</body>
+</html>
